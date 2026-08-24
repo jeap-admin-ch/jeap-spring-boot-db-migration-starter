@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: rhos-platform-it
+  main:
+    banner-mode: off
+  datasource:
+    # HAProxy "primary" endpoint of the Patroni cluster in docker/docker-compose.yml
+    url: jdbc:postgresql://localhost:55432/postgres
+    username: postgres
+    password: postgres
+    hikari:
+      # a single physical connection makes the pool behaviour deterministic
+      maximum-pool-size: 1
+      minimum-idle: 1
+      connection-timeout: 1000
+  sql:
+    init:
+      mode: always
+
+server:
+  port: 8083
+
+management:
+  endpoint:
+    health:
+      probes:
+        enabled: true

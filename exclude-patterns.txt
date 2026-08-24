@@ -1,0 +1,4 @@
+docs/db-migration-starter/kubernetes-deployment.md
+jeap-spring-boot-db-rhos-starter-platform-it/src/main/resources/application(-ci)?\.yml
+jeap-spring-boot-db-rhos-starter-it/src/test/java/ch/admin/bit/jeap/starter/db/rhos/it/PrimaryStandbyClusterBase\.java
+jeap-spring-boot-db-rhos-starter-platform-it/src/test/java/ch/admin/bit/jeap/starter/db/rhos/platformit/PatroniSwitchoverIT\.java

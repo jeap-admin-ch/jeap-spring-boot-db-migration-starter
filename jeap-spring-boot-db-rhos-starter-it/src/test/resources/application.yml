@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: test-app
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 1
+      minimum-idle: 1

@@ -1,0 +1,4 @@
+spring:
+  datasource:
+    # on CI the service runs in the build container, on the same Docker network as the compose services
+    url: jdbc:postgresql://haproxy:5000/postgres

@@ -1,0 +1,18 @@
+spring:
+  main:
+    banner-mode: off
+  autoconfigure:
+    # the test context only manages Docker Compose; the database is accessed by the services under test
+    exclude: org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration
+  docker:
+    compose:
+      enabled: true
+      file: docker/docker-compose.yml
+      lifecycle-management: start-and-stop
+      stop:
+        # remove the containers, so that every run starts a fresh Patroni cluster
+        command: down
+      skip:
+        in-tests: false
+      readiness:
+        timeout: 120s

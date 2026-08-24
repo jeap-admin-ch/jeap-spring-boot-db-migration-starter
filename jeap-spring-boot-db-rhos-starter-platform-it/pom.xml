@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>ch.admin.bit.jeap</groupId>
+        <artifactId>jeap-spring-boot-db-rhos-starter-parent</artifactId>
+        <version>19.75.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>jeap-spring-boot-db-rhos-starter-platform-it</artifactId>
+    <name>${project.groupId}:${project.artifactId}</name>
+    <description>Platform-near integration test: Patroni (Spilo) cluster in Docker Compose, real app started via spring-boot:run</description>
+
+    <properties>
+        <!-- Heavy, Docker-based test: opt in with -Pplatform-it, after ./mvnw install -DskipTests
+             (the services under test are started via spring-boot:run and resolve the starter from ~/.m2) -->
+        <platform-it.skip>true</platform-it.skip>
+        <jme-integration-test.version>8.7.2</jme-integration-test.version>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>ch.admin.bit.jeap</groupId>
+            <artifactId>jeap-spring-boot-db-rhos-starter</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-jdbc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>ch.admin.bit.jeap.jme</groupId>
+            <artifactId>jme-spring-boot-integration-test</artifactId>
+            <version>${jme-integration-test.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <artifactId>maven-failsafe-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <!-- overrides skipITs=false of the parent's execution -->
+                        <id>default</id>
+                        <configuration>
+                            <skipITs>${platform-it.skip}</skipITs>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
+    <profiles>
+        <profile>
+            <id>platform-it</id>
+            <activation>
+                <!-- always run on CI (Jenkins sets CI), opt in locally with -Pplatform-it -->
+                <property>
+                    <name>env.CI</name>
+                </property>
+            </activation>
+            <properties>
+                <platform-it.skip>false</platform-it.skip>
+            </properties>
+        </profile>
+    </profiles>
+</project>

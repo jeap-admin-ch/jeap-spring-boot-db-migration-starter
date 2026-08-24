@@ -1,0 +1,41 @@
+publiccodeYmlVersion: 0.4.0
+name: jeap-spring-boot-db-rhos-starter
+applicationSuite: jEAP
+softwareVersion: 19.75.0
+releaseDate: 2026-12-04
+url: "https://github.com/jeap-admin-ch/jeap-spring-boot-db-rhos-starter.git"
+landingURL: "https://github.com/jeap-admin-ch/jeap"
+platforms:
+  - web
+categories:
+  - application-development
+developmentStatus: stable
+softwareType: library
+organisation:
+  uri: https://ld.admin.ch/office/V.1.7
+  name: Federal Office of Information Technology, Systems and Telecommunication
+description:
+  en:
+    localisedName: jeap-spring-boot-db-rhos-starter
+    shortDescription: PostgreSQL-focused jEAP Spring Boot starters for Flyway database migrations and resilience against BCP/RHOS failovers.
+    longDescription: >
+      This repository hosts two jEAP Spring Boot starters: jeap-spring-boot-db-migration-starter,
+      which runs Flyway database migrations with dedicated init-container support on
+      Kubernetes-based platforms, and jeap-spring-boot-db-rhos-starter, which makes services
+      resilient to PostgreSQL BCP/RHOS failovers and switchovers by automatically evicting HikariCP
+      connections that became read-only (PostgreSQL SQLSTATE 25006) so that the next borrowed
+      connection reaches the new primary.
+    features:
+      - Executes Flyway migrations as a Helm deployment job or during application startup
+      - Evicts HikariCP connections that became read-only after a PostgreSQL failover
+legal:
+  license: Apache-2.0
+maintenance:
+  type: internal
+  contacts:
+    - name: Federal Office of Information Technology, Systems and Telecommunication FOITT
+      email: jeap-community@bit.admin.ch
+localisation:
+  localisationReady: false
+  availableLanguages:
+    - en

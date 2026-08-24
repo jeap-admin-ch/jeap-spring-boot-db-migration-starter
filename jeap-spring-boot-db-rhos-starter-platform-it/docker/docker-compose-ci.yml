@@ -1,0 +1,14 @@
+# Overlay for Jenkins: the build container and the containers of this compose file share an external
+# Docker network (created by the Jenkinsfile), so the test addresses the containers by service name.
+services:
+  patroni1:
+    ports: !reset []
+  patroni2:
+    ports: !reset []
+  haproxy:
+    ports: !reset []
+
+networks:
+  default:
+    external: true
+    name: ${COMPOSE_PROJECT_NAME}_default

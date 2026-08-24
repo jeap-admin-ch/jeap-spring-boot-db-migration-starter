@@ -1,0 +1,699 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres
+to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+
+## [19.75.0] - 2026-12-04
+
+### Added
+
+- Added the jeap-spring-boot-db-rhos-starter module: automatically evicts HikariCP connections
+  that became read-only after a PostgreSQL BCP/RHOS failover or switchover (SQLSTATE `25006`),
+  via `EvictReadOnlyTransaction` and an auto-configured `BeanPostProcessor`. It has no dependency
+  on jeap-spring-boot-db-migration-starter (which now lives in this same repository); the two
+  starters are independent and can be added separately or together.
+- Added the opt-in `jeap-spring-boot-db-rhos-starter-platform-it` module: integration test against a
+  real Patroni (Spilo) cluster in Docker Compose that compares a service with and without the starter
+  across a switchover.
+
+### Changed
+
+- Merged the jeap-spring-boot-db-migration-starter repository into this repository as a sibling
+  Maven module; both starters now share one parent POM and one version. The separate
+  jeap-spring-boot-db-migration-starter repository is discontinued: its releases up to 19.74.0 are
+  listed below, and the migration starter continues here with version 19.75.0.
+
+## [19.74.0] - 2026-12-04
+
+### Changed
+
+- Update parent from 13.0.0 to 13.1.0
+
+## [19.73.0] - 2026-12-03
+
+### Changed
+
+- Update parent from 12.0.1 to 13.0.0
+
+## [19.72.0] - 2026-12-01
+
+### Changed
+
+- Update parent from 12.0.0 to 12.0.1
+- Publish releases to Maven Central again
+
+## [19.71.0] - 2026-11-25
+
+### Changed
+
+- Update parent from 11.17.0 to 12.0.0
+
+## [19.70.0] - 2026-11-21
+
+### Changed
+
+- Update parent from 11.16.0 to 11.17.0
+
+## [19.69.0] - 2026-11-19
+
+### Changed
+
+- Update parent from 11.15.0 to 11.16.0
+
+## [19.68.0] - 2026-11-17
+
+### Changed
+
+- Update parent from 11.14.0 to 11.15.0
+
+## [19.67.0] - 2026-11-14
+
+### Changed
+
+- Update parent from 11.13.0 to 11.14.0
+
+## [19.66.0] - 2026-11-10
+
+### Changed
+
+- Update parent from 11.12.0 to 11.13.0
+
+## [19.65.0] - 2026-11-09
+
+### Changed
+
+- Update parent from 11.11.0 to 11.12.0
+
+## [19.64.0] - 2026-11-03
+
+### Changed
+
+- Update parent from 11.10.0 to 11.11.0
+
+## [19.63.0] - 2026-11-03
+
+### Changed
+
+- Update parent from 11.9.2 to 11.10.0
+
+## [19.62.0] - 2026-10-31
+
+### Changed
+
+- Update parent from 11.9.1 to 11.9.2
+
+## [19.61.0] - 2026-10-28
+
+### Changed
+
+- Update parent from 11.9.0 to 11.9.1
+
+## [19.60.0] - 2026-10-27
+
+### Changed
+
+- Update parent from 11.8.1 to 11.9.0
+
+## [19.59.0] - 2026-10-27
+
+### Changed
+
+- Update parent from 11.8.0 to 11.8.1
+
+## [19.58.0] - 2026-10-26
+
+### Changed
+
+- Update parent from 11.7.0 to 11.8.0
+
+## [19.57.0] - 2026-10-24
+
+### Changed
+
+- Update parent from 11.6.0 to 11.7.0
+
+## [19.56.0] - 2026-10-20
+
+### Changed
+
+- Update parent from 11.5.0 to 11.6.0
+
+## [19.55.0] - 2026-10-17
+
+### Changed
+
+- Update parent from 11.4.1 to 11.5.0
+
+## [19.54.0] - 2026-10-13
+
+### Changed
+
+- Update parent from 11.4.0 to 11.4.1
+
+## [19.53.0] - 2026-10-10
+
+### Changed
+
+- Update parent from 11.2.0 to 11.4.0
+
+## [19.52.0] - 2026-10-05
+
+### Changed
+
+- Update parent from 11.1.3 to 11.2.0
+
+## [19.51.0] - 2026-10-01
+
+### Changed
+
+- Update parent from 11.1.2 to 11.1.3
+
+## [19.50.0] - 2026-10-01
+
+### Changed
+
+- Update parent from 11.1.1 to 11.1.2
+
+## [19.49.0] - 2026-09-29
+
+### Changed
+
+- Update parent from 11.1.0 to 11.1.1
+
+## [19.48.0] - 2026-09-26
+
+### Changed
+
+- Update parent from 11.0.0 to 11.1.0
+
+## [19.47.0] - 2026-09-22
+
+### Changed
+
+- Update parent from 10.0.1 to 11.0.0
+
+## [19.46.0] - 2026-09-22
+
+### Changed
+
+- Update parent from 10.0.0 to 10.0.1
+
+## [19.45.0] - 2026-09-19
+
+### Changed
+
+- Update parent from 9.7.1 to 10.0.0
+
+## [19.44.0] - 2026-09-17
+
+### Changed
+
+- Update parent from 9.7.0 to 9.7.1
+
+## [19.43.0] - 2026-09-17
+
+### Changed
+
+- Update parent from 9.6.2 to 9.7.0
+
+## [19.42.0] - 2026-09-15
+
+### Changed
+
+- Update parent from 9.6.1 to 9.6.2
+
+## [19.41.0] - 2026-09-15
+
+### Changed
+
+- Update parent from 9.6.0 to 9.6.1
+
+## [19.40.0] - 2026-09-12
+
+### Changed
+
+- Update parent from 9.5.0 to 9.6.0
+
+## [19.39.0] - 2026-09-11
+
+### Changed
+
+- Update parent from 9.4.2 to 9.5.0
+
+## [19.38.0] - 2026-09-10
+
+### Changed
+
+- Update parent from 9.4.1 to 9.4.2
+
+## [19.37.0] - 2026-09-09
+
+### Changed
+
+- Update parent from 9.4.0 to 9.4.1
+
+## [19.36.0] - 2026-09-09
+
+### Changed
+
+- Update parent from 9.3.0 to 9.4.0
+
+## [19.35.0] - 2026-09-05
+
+### Changed
+
+- Update parent from 9.2.2 to 9.3.0
+
+## [19.34.0] - 2026-09-03
+
+### Changed
+
+- Update parent from 9.2.1 to 9.2.2
+
+## [19.33.0] - 2026-09-02
+
+### Changed
+
+- Update parent from 9.2.0 to 9.2.1
+
+## [19.32.0] - 2026-08-29
+
+### Changed
+
+- Update parent from 9.1.0 to 9.2.0
+
+## [19.31.0] - 2026-08-27
+
+### Changed
+
+- Update parent from 9.0.3 to 9.1.0
+
+## [19.30.0] - 2026-08-27
+
+### Changed
+
+- Update parent from 9.0.2 to 9.0.3
+
+## [19.29.0] - 2026-08-27
+
+### Changed
+
+- Update parent from 9.0.1 to 9.0.2
+
+## [19.28.0] - 2026-08-22
+
+### Changed
+
+- Update parent from 9.0.0 to 9.0.1
+
+## [19.27.0] - 2026-08-20
+
+### Changed
+
+- Update parent from 8.13.0 to 9.0.0
+
+## [19.26.0] - 2026-08-19
+
+### Changed
+
+- Update parent from 8.12.1 to 8.13.0
+
+## [19.25.0] - 2026-08-19
+
+### Changed
+
+- Update parent from 8.12.0 to 8.12.1
+
+## [19.24.0] - 2026-08-18
+
+### Changed
+
+- Update parent from 8.11.0 to 8.12.0
+
+## [19.23.0] - 2026-08-17
+
+### Changed
+
+- Update parent from 8.10.0 to 8.11.0
+
+## [19.22.0] - 2026-08-13
+
+### Changed
+
+- Update parent from 8.9.1 to 8.10.0
+
+## [19.21.0] - 2026-08-12
+
+### Changed
+
+- Update parent from 8.8.0 to 8.9.1
+
+## [19.20.0] - 2026-08-11
+
+### Changed
+
+- Update parent from 8.7.1 to 8.8.0
+
+## [19.19.0] - 2026-08-10
+
+### Changed
+
+- Update parent from 8.7.0 to 8.7.1
+
+## [19.18.0] - 2026-08-08
+
+### Changed
+
+- Update parent from 8.6.1 to 8.7.0
+
+## [19.17.0] - 2026-08-04
+
+### Changed
+
+- Update parent from 8.6.0 to 8.6.1
+
+## [19.16.0] - 2026-08-01
+
+### Changed
+
+- Update parent from 8.5.6 to 8.6.0
+
+## [19.15.0] - 2026-07-28
+
+### Changed
+
+- Update parent from 8.5.5 to 8.5.6
+
+## [19.14.0] - 2026-07-25
+
+### Changed
+
+- Update parent from 8.5.4 to 8.5.5
+
+## [19.13.0] - 2026-07-23
+
+### Changed
+
+- Update parent from 8.5.3 to 8.5.4
+
+## [19.12.0] - 2026-07-23
+
+### Changed
+
+- Update parent from 8.5.2 to 8.5.3
+
+## [19.11.0] - 2026-07-22
+
+### Changed
+
+- Update parent from 8.5.0 to 8.5.2
+
+## [19.10.0] - 2026-07-15
+
+### Changed
+
+- Update parent from 8.4.0 to 8.5.0
+
+## [19.9.0] - 2026-07-13
+
+### Changed
+
+- Update parent from 8.3.4 to 8.4.0
+
+## [19.8.0] - 2026-06-30
+
+### Changed
+
+- Update parent from 8.3.3 to 8.3.4
+
+## [19.7.0] - 2026-06-23
+
+### Changed
+
+- Update parent from 8.3.2 to 8.3.3
+
+## [19.6.0] - 2026-06-22
+
+### Changed
+
+- Update parent from 8.3.1 to 8.3.2
+
+## [19.5.0] - 2026-06-18
+
+### Changed
+
+- Update parent from 8.3.0 to 8.3.1
+
+## [19.4.0] - 2026-06-17
+
+### Changed
+
+- Update parent from 8.2.0 to 8.3.0
+
+## [19.3.1] - 2026-06-15
+
+### Fixed
+- Update PostgreSQL container configuration 
+- Change spring-boot-starter-web to spring-boot-starter-webmvc
+
+## [19.3.0] - 2026-06-12
+
+### Changed
+
+- Update parent from 8.1.0 to 8.2.0
+
+## [19.2.0] - 2026-06-04
+
+### Changed
+
+- Update parent from 8.0.1 to 8.1.0
+
+## [19.1.0] - 2026-06-01
+
+### Changed
+
+- Update parent from 7.0.0 to 8.0.1
+
+## [19.0.0] - 2026-05-26
+
+### Changed
+
+- Official release with spring boot 4
+
+## [17.63.0] - 2026-04-16
+
+### Changed
+
+- Update parent from 6.0.2 to 6.0.3
+
+## [17.62.0] - 2026-04-13
+
+### Changed
+
+- Update parent from 6.0.0 to 6.0.2
+
+## [17.61.1] - 2026-04-02
+
+### Changed
+
+- Update postgres images to version 17.
+
+## [17.61.0] - 2026-04-02
+
+### Changed
+
+- Update parent from 5.20.0 to 6.0.0
+
+## [17.60.0] - 2026-03-26
+
+### Changed
+
+- Update parent from 5.19.4 to 5.20.0
+
+## [17.59.0] - 2026-03-23
+
+### Changed
+
+- Update parent from 5.19.3 to 5.19.4
+
+## [17.58.0] - 2026-03-12
+
+### Changed
+
+- Update parent from 5.19.2 to 5.19.3
+
+## [17.57.0] - 2026-03-10
+
+### Changed
+
+- Update parent from 5.19.0 to 5.19.2
+
+## [17.56.0] - 2026-03-02
+
+### Changed
+
+- log error if migration fails
+- Fixed some Sonar issues
+
+## [17.55.0] - 2026-03-02
+
+### Changed
+
+- Update parent from 5.18.0 to 5.19.0
+
+## [17.54.0] - 2026-02-25
+
+### Changed
+
+- Update parent from 5.17.1 to 5.18.0
+
+## [17.53.0] - 2026-01-27
+
+### Changed
+
+- Update parent from 5.17.0 to 5.17.1
+
+## [17.52.0] - 2026-01-14
+
+### Changed
+
+- Update parent from 5.16.8 to 5.17.0
+
+## [17.51.0] - 2026-01-07
+
+### Changed
+
+- Update parent from 5.16.7 to 5.16.8
+
+## [17.50.0] - 2025-12-22
+
+### Changed
+
+- Update parent from 5.16.6 to 5.16.7
+
+## [17.49.0] - 2025-12-19
+
+### Changed
+
+- Update parent from 5.16.5 to 5.16.6
+
+## [17.48.0] - 2025-12-17
+
+### Changed
+
+- Update parent from 5.16.4 to 5.16.5
+
+## [17.47.0] - 2025-12-15
+
+### Changed
+
+- Update parent from 5.16.3 to 5.16.4
+
+## [17.46.0] - 2025-12-08
+
+### Changed
+
+- Update parent from 5.16.2 to 5.16.3
+
+## [17.45.0] - 2025-12-08
+
+### Changed
+
+- Update parent from 5.16.1 to 5.16.2
+
+## [17.44.0] - 2025-12-04
+
+### Changed
+
+- Update parent from 5.16.0 to 5.16.1
+
+## [17.43.0] - 2025-11-28
+
+### Changed
+
+- Update parent from 5.15.1 to 5.16.0
+
+## [17.42.0] - 2025-11-12
+
+### Changed
+
+- Update parent from 5.15.0 to 5.15.1
+
+## [17.41.0] - 2025-10-02
+
+### Changed
+
+- Update parent from 5.14.0 to 5.15.0
+
+## [17.40.0] - 2025-09-19
+
+### Changed
+
+- Update parent from 5.13.0 to 5.14.0
+
+## [17.39.0] - 2025-08-26
+
+### Changed
+
+- Update parent from 5.12.1 to 5.13.0
+
+## [17.38.0] - 2025-08-14
+
+### Changed
+
+- Update parent from 5.12.0 to 5.12.1
+
+## [17.37.0] - 2025-08-05
+
+### Changed
+
+- Update parent from 5.11.0 to 5.12.0
+
+## [17.36.0] - 2025-07-04
+
+### Changed
+
+- Update parent from 5.10.2 to 5.11.0
+
+## [17.35.0] - 2025-06-18
+
+### Changed
+
+- Update parent from 5.10.1 to 5.10.2
+
+## [17.34.0] - 2025-06-17
+
+### Changed
+
+- Update parent from 5.10.0 to 5.10.1
+
+## [17.33.0] - 2025-06-13
+
+### Changed
+
+- Update parent from 5.9.0 to 5.10.0
+
+## [17.32.0] - 2025-06-04
+
+### Changed
+
+- Update parent from 5.8.1 to 5.9.0
+
+## [17.31.0] - 2025-05-26
+
+### Changed
+
+- Update parent from 5.8.0 to 5.8.1
+
+## [17.30.0] - 2025-05-21
+
+### Changed
+
+- Extracted jeap-spring-boot-db-migration-starter modules to their own repository
+- removed jeap-spring-boot-monitoring-starter dependency
+
+
+Changelog before: see jeap-spring-boot-starters
